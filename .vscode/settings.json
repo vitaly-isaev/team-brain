@@ -1,0 +1,10 @@
+{
+  // Files save by themselves, so auto sync always sends the latest text
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 2000,
+  "editor.wordWrap": "on",
+  "markdown.preview.breaks": true,
+  // One wrong mouse move can drop a folder into another one, and auto sync sends it to
+  // everyone. Ask the agent to move folders instead.
+  "explorer.enableDragAndDrop": false
+}

@@ -17,20 +17,36 @@ before any other task.** Tell the person what you are doing and why.
 - **One fact in one place.** Link to it, don't copy it.
 - **New thing, new folder.** When the team starts a new thing of a kind that already has
   a folder (a new event, a new client), make its folder the same way as the others.
-- **A task done twice becomes a skill.** Offer to write it to
-  `.claude/skills/<name>/SKILL.md`: a short description on top, then the steps.
-  Every agent can read skills from there, not only Claude.
+- **A task done twice becomes a skill.** Offer to write one (see "Skills" below).
 - **People decide.** You do the work first. People set the goals and make the strategic
   decisions. Ask before you send anything outside, delete anything, or spend money.
-- **Sync.** `git pull` before work. After a finished piece of work, commit with a clear
-  message and push, if the team agreed you do it.
+- **Sync.** `tools/sync.sh` runs by itself every 10 minutes in the editor. Without the
+  editor (a terminal agent), run `bash tools/sync.sh` before you start and after each
+  finished piece of work. For a bigger change, pause it first:
+  `bash tools/sync.sh --pause 60`, then commit with a clear message and resume.
+- **"Fix the sync conflict".** Run `git status`. Open each conflicted file, keep what
+  both people meant, remove the marks (`<<<<<<<`, `=======`, `>>>>>>>`). If the two
+  versions really disagree, show both to the person and ask. Then `git add` the files,
+  `git rebase --continue`, and run `bash tools/sync.sh` again. Never delete someone's
+  work to make the conflict go away.
 
 ## Skills
 
+Skills live in `.agents/skills/<name>/SKILL.md`, in the open Agent Skills format: a short
+`name` and `description` on top, then the steps. Codex, Cursor, GitHub Copilot, OpenCode
+and Gemini find them there by themselves. Any other agent: read the table below and open
+the skill when a task matches it.
+
+Claude Code looks in `.claude/skills/` instead, so each skill also has a short pointer
+there with the same `name` and `description`, saying "read the file in `.agents/skills/`".
+
+To add a skill: write `.agents/skills/<name>/SKILL.md`, add the pointer
+`.claude/skills/<name>/SKILL.md` (copy an existing one), and add a row here.
+
 | Skill | When |
 | --- | --- |
-| `.claude/skills/google-docs/SKILL.md` | A doc, report or letter to share in Google Docs |
-| `.claude/skills/screenshot/SKILL.md` | A screenshot of a page or a screen |
+| `.agents/skills/google-docs/SKILL.md` | A doc, report or letter to share in Google Docs |
+| `.agents/skills/screenshot/SKILL.md` | A screenshot of a page or a screen |
 
 ## Naughty list: what never goes to git
 

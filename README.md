@@ -50,6 +50,40 @@ While `SETUP.md` is in the folder, the brain is not set up yet. Every agent read
 
 Want to start over? Put `SETUP.md` back from this template.
 
+## Share with your team
+
+Everyone on the team needs a free GitHub account. Then:
+
+1. **Invite.** In your repo on GitHub: **Settings**, **Collaborators**, **Add people**.
+   Type their GitHub name or email.
+2. **They accept** the invitation from their email.
+3. **They get the folder:** sign in to GitHub in their editor (VS Code: the account icon
+   at the bottom left), then **Clone Repository** and pick the repo.
+
+On the free plan you can invite as many people as you want to a private repo. Everyone
+invited can read and change everything.
+
+Bigger team, or you need roles (some people only read)? Create a free **organization**:
+the **+** menu at the top right, **New organization**. Move the repo there and invite
+people to the organization once.
+
+## Automatic sync
+
+Nobody needs to remember git. While the folder is open in VS Code, Cursor, Antigravity
+or Kiro, `tools/sync.sh` runs every 10 minutes: it saves your changes, gets the team's
+changes and sends yours. Claude Code also syncs when a chat starts.
+It starts after setup is finished: until then your raw docs stay on your computer.
+
+- **The first time**, the editor asks to allow automatic tasks: Command Palette,
+  **Tasks: Allow Automatic Tasks**, then **Developer: Reload Window**. The agent helps
+  during setup. Then you see the **Team Brain: auto sync** tab in the terminal panel.
+- **A conflict** (two people changed the same lines): the sync stops and sends nothing.
+  Tell the agent: "fix the sync conflict".
+- **Bigger work** you want to finish first: run the task **Team Brain: pause sync for
+  1 hour**. The pause ends by itself.
+- Files bigger than 20 MB are not sent: git keeps every version forever.
+- Windows needs Git for Windows (it brings `bash`).
+
 ## Pick a tool with an agent
 
 Any of these works. If your team already uses one, take that one.
@@ -89,8 +123,10 @@ Different people on the team can use different tools: they all read the same fol
 | `CLAUDE.md` | Points Claude Code to `AGENTS.md` |
 | `prompts.md` | Prompts to copy: the first one, and a few for every day |
 | `input/` | Drop your docs here |
-| `.claude/skills/google-docs/` | Skill: a formatted doc in Google Docs: links, pictures, header and footer |
-| `.claude/skills/screenshot/` | Skill: screenshots of pages and screens for examples |
+| `.agents/skills/` | Skills for every agent: Google Docs with formatting, screenshots |
+| `.claude/` | Short pointers so Claude Code finds the same skills, and its sync on start |
+| `tools/sync.sh` | Automatic sync with the team |
+| `.vscode/` | Starts the auto sync when you open the folder |
 | `.gitignore` | The naughty list: what never goes to git |
 
 ## For AI agents

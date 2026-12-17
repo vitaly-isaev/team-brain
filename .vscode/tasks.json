@@ -1,0 +1,39 @@
+{
+  // Auto sync for VS Code, Cursor, Antigravity, Kiro and other editors built on VS Code.
+  // Starts when you open the folder. Your editor asks you once to allow automatic tasks:
+  // Command Palette, "Tasks: Allow Automatic Tasks", then "Developer: Reload Window".
+  // Windows needs Git for Windows (it brings bash).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Team Brain: auto sync",
+      "detail": "Save, get and send changes every 10 minutes. Starts when the folder opens.",
+      "type": "process",
+      "command": "bash",
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "args": ["${workspaceFolder}/tools/sync.sh", "--watch", "10"],
+      "isBackground": true,
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "silent", "panel": "dedicated", "showReuseMessage": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "Team Brain: sync now",
+      "type": "process",
+      "command": "bash",
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "args": ["${workspaceFolder}/tools/sync.sh"],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Team Brain: pause sync for 1 hour",
+      "type": "process",
+      "command": "bash",
+      "windows": { "command": "${env:ProgramFiles}\\Git\\bin\\bash.exe" },
+      "args": ["${workspaceFolder}/tools/sync.sh", "--pause", "60"],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}

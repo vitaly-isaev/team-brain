@@ -54,7 +54,7 @@ Design folders for **this** team, from the interview and the docs. Rules:
 - **Each thing's folder starts with `status.md`:** where we are, what's next, who does what,
   open questions. Same set of files in every folder of one kind.
 - **`templates/`** for documents that repeat (from the analysis).
-- **Skills** in `.claude/skills/<name>/SKILL.md` for tasks from question 4.
+- **Skills** for tasks from question 4, the way `AGENTS.md` says (`.agents/skills/` plus a pointer in `.claude/skills/`).
 - **`input/`** keeps the originals. **`private/`** for personal data, never in git.
 - **Small and flat.** Two levels deep is usually enough. No folder without content.
 
@@ -87,7 +87,7 @@ Replace the comment line in `AGENTS.md` with two sections:
 
 Add new skills to the skills table.
 
-## 7. Privacy, share, finish
+## 7. Privacy, share, sync, finish
 
 1. **Privacy.** Check every file you made against the naughty list. Add the team's
    private folders and file types to `.gitignore`. Ask if the raw files in `input/`
@@ -97,7 +97,13 @@ Add new skills to the skills table.
      **Private**;
    - no remote, or this template's remote: create a private repo, for example with
      `gh repo create <name> --private --source . --push` (remove the old remote first).
-   Show how to invite the team: repo Settings, Collaborators.
-3. **Finish.** Delete this file (`SETUP.md`). Commit ("Set up the team brain") and push.
-4. **Show daily use:** `git pull` before work, commit and push after, and a few prompts
-   from `prompts.md`. Offer to do the sync for them every time.
+   Check `git config user.name` and `user.email`; if empty, ask and set them.
+   Show how to invite the team: "Share with your team" in `README.md`.
+3. **Auto sync.** If the person uses VS Code, Cursor, Antigravity or Kiro, help them
+   allow automatic tasks: Command Palette, "Tasks: Allow Automatic Tasks", then
+   "Developer: Reload Window". This is their own choice: ask first. Then ask them to
+   look at the terminal panel for the "Team Brain: auto sync" tab. Windows: check that
+   Git for Windows is installed (`bash` comes with it).
+4. **Finish.** Delete this file (`SETUP.md`). Commit ("Set up the team brain") and push.
+5. **Show daily use:** sync runs by itself; a few prompts from `prompts.md`; what to do
+   on a conflict.
