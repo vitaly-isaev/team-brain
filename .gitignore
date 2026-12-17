@@ -1,0 +1,14 @@
+# Naughty list: never goes to git
+
+# secrets
+.env
+*.env
+secrets/
+
+# personal data and raw exports (email lists, form answers, CRM exports)
+private/
+*.csv
+
+# system files
+.DS_Store
+Thumbs.db
