@@ -67,6 +67,8 @@ Bigger team, or you need roles (some people only read)? Create a free **organiza
 the **+** menu at the top right, **New organization**. Move the repo there and invite
 people to the organization once.
 
+The free plan is enough. Paid plans add developer features you don't need here.
+
 ## Automatic sync
 
 Nobody needs to remember git. While the folder is open in VS Code, Cursor, Antigravity
